@@ -27,8 +27,10 @@ html:lang(pt) .en,html:lang(en) .pt{display:none}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
 #inicio{position:relative;display:grid;align-items:end;min-height:min(780px,calc(100svh - 65px));overflow:hidden;background:radial-gradient(ellipse 60% 70% at 5% 100%,#1b3462,transparent)}
 #inicio>div{position:relative;z-index:1;width:100%}
-.lead{max-width:min(26em,42vw);font-size:clamp(17px,1.5vw,20px);color:var(--creme);margin:22px 0 0}
-figure{position:absolute;right:-3vw;top:48px;width:min(56vw,800px);margin:0;transform:rotate(-4deg);border-radius:26px;overflow:hidden;border:1px solid var(--linha)}
+.lead{max-width:min(26em,38vw);font-size:clamp(17px,1.5vw,20px);color:var(--creme);margin:22px 0 0}
+figure{position:absolute;right:-4vw;top:40px;width:min(56vw,820px);aspect-ratio:1/.84;margin:0;transform:rotate(-4deg)}
+figure img{position:absolute;width:82%;border-radius:16px;border:1px solid var(--linha);box-shadow:0 20px 50px #0009}
+figure img:nth-child(1){right:0;top:0}figure img:nth-child(2){left:0;top:22%}figure img:nth-child(3){right:0;top:46%}
 article{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start;padding-block:clamp(32px,5vw,64px);border-top:1px solid var(--linha)}
 article>img{border-radius:16px;border:1px solid var(--linha);position:sticky;top:96px}
 article ul{padding-left:20px}article li{margin-block:6px}
@@ -52,7 +54,7 @@ footer{padding:28px max(5vw,16px);font-size:15px}
 @media(max-width:900px){
  header{flex-wrap:wrap;gap:0 12px;padding-block:8px}nav{order:3;width:100%;overflow-x:auto}nav a{flex:none;padding-inline:0 14px}.lead{max-width:34em}
  html{scroll-padding-top:120px}
- #inicio{min-height:0;padding-top:24px}figure{position:static;order:-1;width:104%;margin:0 0 28px;transform:rotate(-2deg)}
+ #inicio{min-height:0;padding-top:24px}figure{position:relative;right:auto;top:auto;order:-1;width:100%;margin:0 0 28px;transform:rotate(-2deg)}
  article,.dois{grid-template-columns:minmax(0,1fr)}article>img{position:static}
  dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
