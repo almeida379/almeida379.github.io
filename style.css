@@ -47,6 +47,9 @@ dt{font-size:34px;color:var(--ambar);margin-bottom:8px}dd{margin:0;color:var(--c
 ol{list-style:none;padding:0}
 ol li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding-block:28px;border-top:1px solid var(--linha)}
 #trajetoria b{font-size:clamp(44px,6vw,80px);color:var(--ambar)}ol h3{font-size:34px}ol p{margin:8px 0 0;max-width:40em}
+#cursos ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);list-style:none;padding:0}
+#cursos li{display:flex;flex-direction:column}#cursos h3{font-size:32px}#cursos p{margin:12px 0}
+#cursos a{margin-top:auto;padding-block:10px;color:var(--ambar);font-weight:600}
 .ambar{background:var(--ambar);color:var(--noite)}.ambar h2{color:var(--noite);margin-bottom:12px}
 .mail{font-weight:600;font-size:clamp(16px,2.4vw,28px);overflow-wrap:anywhere;margin-block:20px 0}
 .ambar .bt{background:var(--noite);border-color:var(--noite);color:var(--creme)}.ambar .bt:hover{background:var(--creme);color:var(--noite)}
@@ -58,5 +61,6 @@ footer{padding:28px max(5vw,16px);font-size:15px}
  article,.dois{grid-template-columns:minmax(0,1fr)}article>img{position:static}
  dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:760px){#cursos ul{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){nav{justify-content:space-between;gap:0}nav a{padding-inline:0;font-size:14px}dl,ol li{grid-template-columns:minmax(0,1fr)}ol li{gap:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -61,6 +61,11 @@ TL=[("2026",t("Projetos full stack","Full-stack projects"),t("Vacation Manager, 
 ("2024",t("Ciência da Computação","Computer Science"),t("Começo da graduação na UNINASSAU, em Aracaju, com conclusão prevista para 2028.","I started my degree at UNINASSAU, in Aracaju, and expect to graduate in 2028.")),
 (t("Antes","Before"),t("Esporte e Estados Unidos","Sport and the United States"),t("Fui atleta de vôlei de praia e morei nos Estados Unidos, onde joguei por um clube do Colorado.","I was a beach volleyball player and lived in the United States, where I played for a Colorado club."))]
 tl="".join(f"<li><b>{a}</b><div><h3>{b}</h3><p>{c}</p></div></li>" for a,b,c in TL)
+C="https://hermes.dio.me/certificates/"
+CT=[("NZWDIWNP",t("Introdução à Criação de Prompts Inteligentes com a Microsoft","Introduction to Smart Prompt Creation with Microsoft"),t("DIO, com patrocínio da Microsoft","DIO, sponsored by Microsoft"),t("outubro de 2026, 1 hora","October 2026, 1 hour")),
+("YXVQ81EC",t("Introdução ao Node.js","Introduction to Node.js"),"DIO",t("maio de 2026, 1 hora","May 2026, 1 hour")),
+("BVFXAJSJ",t("A Era da IA: Machine Learning, LLMs, IA Generativa e Agentes","The Age of AI: Machine Learning, LLMs, Generative AI and Agents"),"DIO",t("maio de 2026, 2 horas","May 2026, 2 hours"))]
+ct="".join(f'<li><h3>{n}</h3><p>{e}<br>{d}</p><a href="{C}{k}.pdf">{t("Ver certificado","View certificate")}</a></li>' for k,n,e,d in CT)
 nav="".join(f'<a href="#{i}">{t(a,b)}</a>' for i,a,b in [("projetos","Projetos","Projects"),("sobre","Sobre","About"),("habilidades","Habilidades","Skills"),("trajetoria","Trajetória","Journey"),("contato","Contato","Contact")])
 cv=f'<a class="bt vazio pt" href="cv-felipe-almeida.pdf" download>Baixar currículo</a><a class="bt vazio en" href="resume-felipe-almeida.pdf" download>Download résumé</a>'
 Path("index.html").write_text(f'''<!doctype html>
@@ -93,18 +98,20 @@ Path("index.html").write_text(f'''<!doctype html>
 <li><b>{t("Software para todo mundo.","Software for everyone.")}</b> {t("No Saber 50+, letra ajustável e alto contraste estão em todas as telas.","In Saber 50+, adjustable text and high contrast are on every screen.")}</li></ul></div></section>
 <section id="habilidades"><h2>{t("Habilidades","Skills")}</h2><dl>{sk}<div><dt>{t("Idiomas","Languages")}</dt><dd>{t("Português nativo, inglês fluente","Native Portuguese, fluent English")}</dd></div></dl></section>
 <section id="trajetoria"><h2>{t("Trajetória","Journey")}</h2><ol>{tl}</ol></section>
+<section id="cursos"><h2>{t("Cursos","Courses")}</h2><ul>{ct}</ul></section>
 <section id="contato" class="ambar"><h2>{t("Vamos conversar?","Let's talk")}</h2><p>{t("Estou disponível para vagas de desenvolvedor júnior full stack.","I am available for junior full-stack roles.")}</p>
 <p class="mail"><a href="mailto:{ML}">{ML}</a></p><p class="acoes"><a class="bt" href="{LI}">LinkedIn</a><a class="bt" href="{GH}">GitHub</a>{cv}</p></section>
 </main>
 <footer>© 2026 Felipe Almeida · Aracaju, SE</footer>
 <script src="app.js"></script>
 </body></html>''')
-cvp="".join(f"<h3>{p['nome']} <small>{', '.join(p['tags'].split(','))}</small></h3><p>{t(*p['prob'])}</p><ul>{''.join('<li>'+t(*x)+'</li>' for x in p['pts'][:3])}</ul>{'<p>'+t('Feito com apoio do Lovable, ferramenta de IA.','Built with help from Lovable, an AI tool.')+'</p>' if p['id']=='drivy' else ''}{'<p class=u>'+p['links'][0][0].replace('https://','')+'</p>' if p['links'] else ''}" for p in P)
+cvp="".join(f"<h3>{p['nome']} <small>{', '.join(p['tags'].split(','))}</small></h3><p>{t(*p['prob'])}</p><ul>{''.join('<li>'+t(*x)+'</li>' for x in p['pts'][:1 if p['id']=='portfolio' else 3])}</ul>{'<p>'+t('Feito com apoio do Lovable, ferramenta de IA.','Built with help from Lovable, an AI tool.')+'</p>' if p['id']=='drivy' else ''}{'<p class=u>'+p['links'][0][0].replace('https://','')+'</p>' if p['links'] else ''}" for p in P)
 Path("cv.html").write_text(f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Currículo Felipe Almeida</title><meta name="robots" content="noindex"><style>
-@page{{size:A4;margin:13mm 16mm}}body{{font:9.6pt/1.42 Helvetica,Arial,sans-serif;color:#0A1120;margin:0}}html:lang(pt) [lang=en],html:lang(en) [lang=pt-BR]{{display:none}}h1{{font-size:23pt;margin:0}}h2{{font-size:12pt;margin:12px 0 5px;border-bottom:1.5px solid #F1A53A;padding-bottom:2px}}h3{{font-size:10.4pt;margin:7px 0 1px}}small{{font-weight:400;color:#4a566b;font-size:8.6pt}}p{{margin:2px 0}}ul{{margin:2px 0;padding-left:16px}}a{{color:inherit}}.u{{color:#4a566b;font-size:8.6pt}}</style><script>if(location.hash=="#en")document.documentElement.lang="en"</script></head><body>
+@page{{size:A4;margin:11mm 16mm}}body{{font:9.4pt/1.38 Helvetica,Arial,sans-serif;color:#0A1120;margin:0}}html:lang(pt) [lang=en],html:lang(en) [lang=pt-BR]{{display:none}}h1{{font-size:23pt;margin:0}}h2{{font-size:12pt;margin:12px 0 5px;border-bottom:1.5px solid #F1A53A;padding-bottom:2px}}h3{{font-size:10.4pt;margin:7px 0 1px}}small{{font-weight:400;color:#4a566b;font-size:8.6pt}}p{{margin:2px 0}}ul{{margin:2px 0;padding-left:16px}}a{{color:inherit}}.u{{color:#4a566b;font-size:8.6pt}}</style><script>if(location.hash=="#en")document.documentElement.lang="en"</script></head><body>
 <h1>Luis Felipe de Almeida Costa</h1><p><b>{t("Desenvolvedor full stack júnior","Junior full-stack developer")}</b> · Aracaju, SE</p><p class=u>{ML} · almeida379.github.io · github.com/almeida379<br>{LI.replace("https://www.","")}</p>
 <h2>{t("Resumo","Summary")}</h2><p>{t("Estudante de Ciência da Computação que constrói aplicações web da interface ao banco de dados, com React, ASP.NET Core e Spring Boot. Inglês fluente, com vivência nos Estados Unidos. Ex-atleta de vôlei de praia. Busco a primeira vaga como desenvolvedor.","Computer Science student who builds web applications from interface to database with React, ASP.NET Core and Spring Boot. Fluent English, having lived in the United States. Former beach volleyball player. Seeking a first developer role.")}</p>
 <h2>{t("Projetos","Projects")}</h2>{cvp}
 <h2>{t("Habilidades","Skills")}</h2>{"".join(f"<p><b>{a}:</b> {b}</p>" for a,b,c in SK)}
 <h2>{t("Formação e idiomas","Education and languages")}</h2><p><b>{t("Ciência da Computação","BSc Computer Science")}</b>, UNINASSAU, 2024–2028 ({t("em andamento","in progress")})</p><p>{t("Português nativo e inglês fluente","Native Portuguese and fluent English")}</p>
+<h2>{t("Cursos","Courses")}</h2>{"".join(f"<p>{n} <small>({e}, {d})</small></p>" for k,n,e,d in CT)}
 </body></html>''')
