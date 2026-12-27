@@ -98,7 +98,7 @@ Path("index.html").write_text(f'''<!doctype html>
 <li><b>{t("Software para todo mundo.","Software for everyone.")}</b> {t("No Saber 50+, letra ajustável e alto contraste estão em todas as telas.","In Saber 50+, adjustable text and high contrast are on every screen.")}</li></ul></div></section>
 <section id="habilidades"><h2>{t("Habilidades","Skills")}</h2><dl>{sk}<div><dt>{t("Idiomas","Languages")}</dt><dd>{t("Português nativo, inglês fluente","Native Portuguese, fluent English")}</dd></div></dl></section>
 <section id="trajetoria"><h2>{t("Trajetória","Journey")}</h2><ol>{tl}</ol></section>
-<section id="cursos"><h2>{t("Cursos","Courses")}</h2><ul>{ct}</ul></section>
+<section id="cursos"><h2>{t("Cursos","Courses")}</h2><ul>{ct}</ul><p class="trilha">{t("Também comecei a trilha de DevOps da DIO em dezembro de 2026.","I also started the DIO DevOps track in December 2026.")} <a href="{C}ORJQJVOF.pdf">{t("Ver certificado de início","View starting certificate")}</a></p></section>
 <section id="contato" class="ambar"><h2>{t("Vamos conversar?","Let's talk")}</h2><p>{t("Estou disponível para vagas de desenvolvedor júnior full stack.","I am available for junior full-stack roles.")}</p>
 <p class="mail"><a href="mailto:{ML}">{ML}</a></p><p class="acoes"><a class="bt" href="{LI}">LinkedIn</a><a class="bt" href="{GH}">GitHub</a>{cv}</p></section>
 </main>
@@ -113,5 +113,5 @@ Path("cv.html").write_text(f'''<!doctype html><html lang="pt-BR"><head><meta cha
 <h2>{t("Projetos","Projects")}</h2>{cvp}
 <h2>{t("Habilidades","Skills")}</h2>{"".join(f"<p><b>{a}:</b> {b}</p>" for a,b,c in SK)}
 <h2>{t("Formação e idiomas","Education and languages")}</h2><p><b>{t("Ciência da Computação","BSc Computer Science")}</b>, UNINASSAU, 2024–2028 ({t("em andamento","in progress")})</p><p>{t("Português nativo e inglês fluente","Native Portuguese and fluent English")}</p>
-<h2>{t("Cursos","Courses")}</h2>{"".join(f"<p>{n} <small>({e}, {d})</small></p>" for k,n,e,d in CT)}
+<h2>{t("Cursos","Courses")}</h2>{"".join(f"<p>{n} <small>({e}, {d})</small></p>" for k,n,e,d in CT)}<p>{t("Trilha de DevOps","DevOps track")} <small>({t("DIO, iniciada em dezembro de 2026","DIO, started December 2026")})</small></p>
 </body></html>''')

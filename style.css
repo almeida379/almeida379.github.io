@@ -49,6 +49,7 @@ ol li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;pa
 #trajetoria b{font-size:clamp(44px,6vw,80px);color:var(--ambar)}ol h3{font-size:34px}ol p{margin:8px 0 0;max-width:40em}
 #cursos ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);list-style:none;padding:0}
 #cursos li{display:flex;flex-direction:column}#cursos h3{font-size:32px}#cursos p{margin:12px 0}
+#cursos .trilha{margin:40px auto 0;padding-top:24px;border-top:1px solid var(--linha);color:var(--creme)}
 #cursos a{margin-top:auto;padding-block:10px;color:var(--ambar);font-weight:600}
 .ambar{background:var(--ambar);color:var(--noite)}.ambar h2{color:var(--noite);margin-bottom:12px}
 .mail{font-weight:600;font-size:clamp(16px,2.4vw,28px);overflow-wrap:anywhere;margin-block:20px 0}
